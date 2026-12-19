@@ -1,70 +1,169 @@
-import React from 'react'
 import { resumeProjects } from "../constants";
 
+const EveBookingPreview = () => {
+  const operations = [
+    ["GET", "/centres", "List diagnostic centres"],
+    ["POST", "/bookings", "Create a test booking"],
+    ["GET", "/bookings/{booking_id}", "Get booking details"],
+    ["POST", "/payments/", "Simulate a booking payment"],
+    ["POST", "/payments/webhook/", "Process payment webhook"],
+  ];
+  const methodStyles = {
+    GET: "bg-[#61affe]",
+    POST: "bg-[#49cc90]",
+  };
+
+  return (
+    <div aria-hidden="true" className="aspect-[16/10] overflow-hidden bg-[#f7f8fa] p-3 sm:p-5">
+      <div className="h-full overflow-hidden rounded border border-slate-300 bg-white px-3 py-2.5 text-slate-800 shadow-sm sm:px-5 sm:py-4">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-bold text-[#85a93c] sm:text-lg">Swagger</span>
+            <span className="text-[8px] text-slate-500 sm:text-[10px]">EVE API</span>
+          </div>
+          <span className="rounded border border-[#49cc90] px-2 py-1 text-[8px] font-semibold text-[#278457] sm:text-[10px]">
+            Authorize
+          </span>
+        </div>
+        <div className="py-2 sm:py-3">
+          <div className="flex items-center gap-2">
+            <h4 className="text-xs font-bold sm:text-base">EVE Diagnostics Booking API</h4>
+            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[7px] text-slate-600 sm:text-[9px]">1.0.0</span>
+          </div>
+          <p className="mt-1 text-[8px] text-slate-600 sm:text-[10px]">
+            Book diagnostic tests, manage appointments, and process payments.
+          </p>
+        </div>
+        <div className="space-y-1.5 sm:space-y-2">
+          {operations.map(([method, path, summary]) => (
+            <div key={path} className="flex min-w-0 items-center gap-1.5 rounded border border-slate-200 bg-[#fafafa] p-1 sm:gap-2 sm:p-1.5">
+              <span className={`w-9 shrink-0 rounded px-1 py-1 text-center text-[7px] font-bold text-white sm:w-12 sm:text-[9px] ${methodStyles[method]}`}>
+                {method}
+              </span>
+              <code className="shrink-0 text-[7px] font-bold sm:text-[9px]">{path}</code>
+              <span className="truncate text-[7px] text-slate-600 sm:text-[9px]">{summary}</span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-1.5 text-[7px] text-slate-500 sm:text-[9px]">
+          <span>FastAPI · OpenAPI</span>
+          <span>Try it out</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const UnbordrPreview = () => (
+  <div aria-hidden="true" className="aspect-[16/10] overflow-hidden bg-white p-3 sm:p-5">
+    <div className="mx-auto h-full max-w-3xl overflow-hidden border border-slate-200 bg-white">
+      <div className="flex h-8 items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-3">
+        <span className="h-2 w-2 rounded-full bg-slate-300" />
+        <span className="h-2 w-2 rounded-full bg-slate-300" />
+        <span className="h-2 w-2 rounded-full bg-slate-300" />
+        <span className="ml-2 text-[10px] text-slate-500">localhost:3000</span>
+      </div>
+      <div className="h-[calc(100%-2rem)] overflow-hidden px-5 py-5 text-slate-900 sm:px-8 sm:py-6">
+        <header>
+          <h4 className="text-lg font-semibold sm:text-2xl">Player data</h4>
+          <p className="mt-1 text-[10px] text-slate-600 sm:text-sm">
+            Upload a CSV file to process player appearances.
+          </p>
+        </header>
+        <div className="mt-4 sm:mt-6">
+          <label className="text-[10px] font-medium sm:text-sm">Upload CSV</label>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[9px] text-slate-700 sm:text-xs">
+            <span className="rounded border border-slate-300 bg-slate-50 px-2 py-1.5 font-medium">
+              Choose File
+            </span>
+            <span>No file chosen</span>
+          </div>
+        </div>
+        <p className="mt-4 text-[10px] font-medium text-slate-900 underline underline-offset-2 sm:mt-5 sm:text-sm">
+          Browse players
+        </p>
+      </div>
+    </div>
+  </div>
+);
+
+const ProjectVisual = ({ project }) => {
+  if (project.previewType === "eve-booking-api") return <EveBookingPreview />;
+  if (project.previewType === "unbordr") return <UnbordrPreview />;
+  if (!project.image) return null;
+
+  return (
+    <div className="aspect-[16/10] overflow-hidden bg-[#111827]">
+      <img
+        src={project.image}
+        alt={project.imageAlt}
+        loading="lazy"
+        className={`h-full w-full ${project.imageFit === "cover" ? "object-cover" : "object-contain"}`}
+      />
+    </div>
+  );
+};
+
 const Works = () => (
-  <section id="projects" className="scroll-mt-20 px-6 py-24 lg:px-10">
+  <section id="projects" className="scroll-mt-20 bg-[#050816] px-6 py-24 text-white lg:px-10">
     <div className="mx-auto max-w-7xl">
       <header className="max-w-2xl">
-        <p className="text-sm font-semibold text-violet-400">Selected work</p>
-        <h2 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">Things I've built and shipped.</h2>
+        <p className="text-sm font-semibold text-violet-400">Projects</p>
+        <h2 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          A few things I&apos;ve been building.
+        </h2>
+        <p className="mt-5 leading-7 text-slate-400">
+          A mix of full-stack builds and smaller experiments. Some are live, and some are still on GitHub.
+        </p>
       </header>
 
-      <div className="mt-12 space-y-16">
-        {resumeProjects.map((project, index) => (
-          <article key={project.title} className="grid items-center gap-8 border-t border-white/10 pt-8 lg:grid-cols-[1.18fr_.82fr]">
-            <div className={`relative h-[320px] overflow-hidden border border-white/10 sm:h-[390px] ${index === 0 ? "bg-[#17132b]" : "bg-[#101a27]"}`}>
-              {index === 0 ? (
-                <div className="absolute inset-0 p-5 sm:p-8">
-                  <div className="mx-auto max-w-[560px] border border-white/10 bg-[#0b0d18] shadow-2xl">
-                    <div className="flex items-center justify-between border-b border-white/8 px-4 py-3">
-                      <div className="flex gap-1.5"><span className="h-2 w-2 rounded-full bg-slate-600" /><span className="h-2 w-2 rounded-full bg-slate-600" /><span className="h-2 w-2 rounded-full bg-violet-400" /></div>
-                      <span className="text-[10px] text-slate-500">Live auction</span>
-                    </div>
-                    <div className="grid grid-cols-[1fr_160px] gap-4 p-4 sm:grid-cols-[1fr_190px]">
-                      <div>
-                        <p className="text-[10px] uppercase tracking-widest text-slate-500">Royal Enfield 350</p>
-                        <p className="mt-2 text-2xl font-bold">₹84,500</p>
-                        <div className="mt-5 h-24 bg-gradient-to-br from-violet-400/20 to-cyan-400/5"><div className="h-full bg-[radial-gradient(circle_at_60%_40%,rgba(139,92,246,.28),transparent_35%)]" /></div>
-                        <p className="mt-3 text-xs text-emerald-400">● 18 bidders active</p>
-                      </div>
-                      <div className="border-l border-white/8 pl-4">
-                        <p className="text-[10px] text-slate-500">Recent bids</p>
-                        {["₹84,500", "₹84,000", "₹83,500"].map((bid, i) => <div key={bid} className="mt-4 flex justify-between text-xs"><span className="text-slate-400">Bidder {i + 1}</span><span>{bid}</span></div>)}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="absolute inset-0 p-5 sm:p-8">
-                  <div className="mx-auto max-w-[560px] border border-white/10 bg-[#0a1018] shadow-2xl">
-                    <div className="flex items-center justify-between border-b border-white/8 px-4 py-3">
-                      <p className="text-xs font-bold">Contest Tracker</p>
-                      <span className="rounded-full bg-emerald-400/10 px-2 py-1 text-[10px] text-emerald-400">20+ contests</span>
-                    </div>
-                    <div className="grid grid-cols-2 gap-3 p-4">
-                      {["LeetCode", "Codeforces", "CodeChef", "AtCoder"].map((platform, i) => (
-                        <div key={platform} className="rounded-md border border-white/8 p-3">
-                          <div className="flex items-center justify-between"><span className="text-xs">{platform}</span><span className="text-[10px] text-slate-500">Nov {20 + i}</span></div>
-                          <p className="mt-4 text-sm font-bold">{["Weekly 482", "Round 1071", "Starters 168", "Beginner 390"][i]}</p>
-                          <p className="mt-2 text-[10px] text-slate-500">{["2h 30m", "2h", "2h 30m", "1h 40m"][i]}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        {resumeProjects.map((project) => (
+          <article
+            key={project.title}
+            className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b1020] text-white shadow-sm transition-shadow hover:shadow-lg"
+          >
+            <ProjectVisual project={project} />
 
-            <div className="lg:px-4">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-400">{project.type}</p>
-              <h3 className="mt-3 text-3xl font-extrabold">{project.title}</h3>
-              <p className="mt-5 leading-7 text-slate-400">{project.description}</p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {project.stack.map((item) => <span key={item} className="text-sm text-slate-300 before:mr-2 before:text-violet-400 before:content-['•']">{item}</span>)}
+            <div className="p-6 sm:p-7">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-300">{project.type}</p>
+                  <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-white">{project.title}</h3>
+                </div>
+                {project.status && (
+                  <span className="rounded-full bg-amber-300/10 px-3 py-1 text-xs font-semibold text-amber-200">
+                    {project.status}
+                  </span>
+                )}
               </div>
-              <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                <p><span className="text-xl font-black text-white">{project.metric}</span><span className="ml-2 text-xs text-slate-500">{project.metricLabel}</span></p>
-                <a href={project.github} target="_blank" rel="noreferrer" className="text-sm font-bold text-violet-300 underline decoration-violet-400/30 underline-offset-4">View GitHub ↗</a>
+              <p className="mt-4 leading-7 text-slate-300">{project.description}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {project.stack.map((item) => (
+                  <span key={item} className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">
+                    {item}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-sm font-bold">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-violet-300 underline decoration-violet-400/40 underline-offset-4 hover:text-white"
+                >
+                  GitHub ↗
+                </a>
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-violet-300 underline decoration-violet-400/40 underline-offset-4 hover:text-white"
+                  >
+                    Live site ↗
+                  </a>
+                )}
               </div>
             </div>
           </article>
